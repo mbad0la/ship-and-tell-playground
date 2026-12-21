@@ -23,3 +23,13 @@ blocks the upstream ticket until the test is done.
 curl -fsSL https://raw.githubusercontent.com/mbad0la/Ship-and-Tell/main/tools/ai-trailers/prepare-commit-msg \
   -o .git/hooks/prepare-commit-msg && chmod +x .git/hooks/prepare-commit-msg
 ```
+
+## AI cost report
+
+`scripts/ai-cost.js` reads those trailers back from git history and totals commits, tokens, cost and turns per model.
+It depends on the trailer format above, which is why an upstream change to it must be tested here.
+
+```sh
+node scripts/ai-cost.js                 # all history
+node scripts/ai-cost.js main..my-branch # one branch's work
+```
