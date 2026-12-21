@@ -23,3 +23,8 @@ blocks the upstream ticket until the test is done.
 curl -fsSL https://raw.githubusercontent.com/mbad0la/Ship-and-Tell/main/tools/ai-trailers/prepare-commit-msg \
   -o .git/hooks/prepare-commit-msg && chmod +x .git/hooks/prepare-commit-msg
 ```
+
+## Approval
+
+Changes here are merged only after a PM accepts the linked Jira ticket. Until then the PR's
+`review/approval` check stays pending, so nothing ships without product sign-off.
